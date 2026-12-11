@@ -25,6 +25,10 @@ vim.o.scrolloff = 3
 vim.o.syntax = 'on'
 vim.opt.cursorline = true
 
+-- Let arrow keys navigate soft-wrapped lines
+vim.keymap.set({'n'}, '<down>', 'g<down>')
+vim.keymap.set({'n'}, '<up>', 'g<up>')
+
 -- Space as leader key
 vim.g.mapleader = vim.keycode('<Space>')
 
@@ -73,7 +77,8 @@ vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim", -- used for telescope
   "https://github.com/nvim-telescope/telescope.nvim", -- telescope
   "https://github.com/nvim-telescope/telescope-ui-select.nvim",
-  "https://github.com/rachartier/tiny-inline-diagnostic.nvim" -- inline diagnostics
+  "https://github.com/rachartier/tiny-inline-diagnostic.nvim", -- inline diagnostics
+  "https://github.com/sheng-tse/jupynvim", -- jupyter suport
 })
 
 
@@ -89,6 +94,8 @@ require("tokyonight").setup({
 	}
 })
 vim.cmd.colorscheme('tokyonight')
+
+require("jupynvim").setup({})
 
 -- See :help MiniIcons.config
 -- Change style to 'glyph' if you have a font with fancy icons
@@ -147,7 +154,26 @@ require('mini.extra').setup({})
 require('mini.snippets').setup({})
 
 -- See :help MiniPairs.config
-require('mini.pairs').setup({})
+require('mini.pairs').setup({
+  modes = { insert = true, command = false, terminal = false },
+
+  mappings = {
+    -- Opening brackets: pair only if next char is not a letter/digit
+    ['('] = { action = 'open',  pair = '()', neigh_pattern = '.[^%w]' },
+    ['['] = { action = 'open',  pair = '[]', neigh_pattern = '.[^%w]' },
+    ['{'] = { action = 'open',  pair = '{}', neigh_pattern = '.[^%w]' },
+
+    -- Closing brackets: "go through" a matching closing char
+    [')'] = { action = 'close', pair = '()', neigh_pattern = '.[^%w]' },
+    [']'] = { action = 'close', pair = '[]', neigh_pattern = '.[^%w]' },
+    ['}'] = { action = 'close', pair = '{}', neigh_pattern = '.[^%w]' },
+
+    -- Quotes act as both open and close, so use closeopen
+    ['"']  = { action = 'closeopen', pair = '""', neigh_pattern = '.[^%w]', register = { cr = false } },
+    ["'"]  = { action = 'closeopen', pair = "''", neigh_pattern = '.[^%w]', register = { cr = false } },
+	["`"]  = { action = 'closeopen', pair = "``", neigh_pattern = '.[^%w]', register = { cr = false } },
+  },
+})
 
 -- See :help MiniCompletion.config
 require('mini.completion').setup({
