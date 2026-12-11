@@ -76,12 +76,12 @@ esac
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
     alias ls='ls --color=auto'
-    #alias dir='dir --color=auto'
-    #alias vdir='vdir --color=auto'
+    alias dir='dir --color=auto'
+    alias vdir='vdir --color=auto'
 
-    #alias grep='grep --color=auto'
-    #alias fgrep='fgrep --color=auto'
-    #alias egrep='egrep --color=auto'
+    alias grep='grep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
 fi
 
 # colored GCC warnings and errors
@@ -116,11 +116,14 @@ alias lx="ls -l -X" # sort by extension
 alias l="ls"
 alias vi="nvim"
 alias python="python3"
+alias basevenv="source ~/.base/bin/activate"
 
 export PATH="/mnt/c/Program Files/Mozilla Firefox:/usr/local/bin:$PATH"
 export PATH="/usr/local/go/bin:$PATH"
 export BROWSER="firefox.exe"
 export PATH="/home/younos/.julia/bin:$PATH"
+export PATH="/home/younos/.local/bin:$PATH"
+export PATH="/home/younos/go/bin:$PATH"
 
 # export PATH="~/miniconda3/bin:$PATH"  # commented out by conda initialize
 
@@ -150,15 +153,15 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 # !! Contents within this block are managed by juliaup !!
 
 case ":$PATH:" in
-    *:/home/younos/.juliaup/bin:*)
+    *:"${HOME}/.juliaup/bin":*)
         ;;
 
     *)
-        export PATH=/home/younos/.juliaup/bin${PATH:+:${PATH}}
+        export PATH="${HOME}/.juliaup/bin"${PATH:+:${PATH}}
         ;;
 esac
 # Tab completion for juliaup and julia channel selection
-[ -f "/home/younos/.julia/juliaup/completions/bash.sh" ] && source "/home/younos/.julia/juliaup/completions/bash.sh"
+[ -f "${HOME}/.julia/juliaup/completions/bash.sh" ] && source "${HOME}/.julia/juliaup/completions/bash.sh"
 
 # <<< juliaup initialize <<<
 
